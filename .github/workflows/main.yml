@@ -20,6 +20,6 @@ jobs:
 
       - name: Check for Syntax Errors
         run: |
-          # This command checks all your .py files for basic coding errors
-          python -m py_compile **/*.py
-          echo "✅ No syntax errors found!"
+          # We use find to be more precise and avoid shell errors
+          find . -name "*.py" -exec python3 -m py_compile {} +
+          echo "✅ Python syntax check complete!"
