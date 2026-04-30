@@ -1,0 +1,25 @@
+name: Odoo CI Check
+
+# This tells GitHub to run the script every time you push to 'main'
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  test-python:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout your code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12'
+
+      - name: Check for Syntax Errors
+        run: |
+          # This command checks all your .py files for basic coding errors
+          python -m py_compile **/*.py
+          echo "✅ No syntax errors found!"
